@@ -12,17 +12,18 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
 PEAK = pd.Timestamp("2020-02-19")
 END = pd.Timestamp("2022-12-30")
 
 stocks = pd.concat(
-    [pd.read_csv(ROOT / f"sp500_stocks_{i}.csv", usecols=["date", "close", "symbol"], parse_dates=["date"])
+    [pd.read_csv(DATA / f"sp500_stocks_{i}.csv", usecols=["date", "close", "symbol"], parse_dates=["date"])
      for i in (1, 2, 3)]
 )
 stocks = stocks[stocks["date"] >= "2020-01-01"].sort_values(["symbol", "date"])
 stocks["ret"] = stocks.groupby("symbol")["close"].pct_change()
 
-companies = (pd.read_csv(ROOT / "sp500_companies.csv", usecols=["Symbol", "Sector"])
+companies = (pd.read_csv(DATA / "sp500_companies.csv", usecols=["Symbol", "Sector"])
              .rename(columns={"Symbol": "symbol", "Sector": "sector"}))
 stocks = stocks.merge(companies, on="symbol").dropna(subset=["ret"])
 
