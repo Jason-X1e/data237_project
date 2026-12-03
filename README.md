@@ -68,7 +68,7 @@ Requires Python 3 (the notebook was run with 3.12). To reproduce everything:
 
 **David Du**
 
-- Wrote the Conclusion section of the notebook (main findings and limitations) and the matching presentation slides.
+- Developed the conclusions, implications, and limitations, with matching slides for presentation. Refined the notebook’s narrative and methodological explanations, and integrated the latest data-loading and plot updates.
 
 **Jules Ruiz**
 
