@@ -1,4 +1,4 @@
-# Crash and Recovery: S&P500 Sector Performance through COVID-19
+# Crash and Recovery: S&P 500 Sector Performance through COVID-19
 
 ## Project summary
 
