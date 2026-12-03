@@ -45,20 +45,20 @@ Requires Python 3 (the notebook was run with 3.12). To reproduce everything:
    pip install pandas altair vega_datasets jupyter
    ```
 
-2. Run the notebook from the repository root so the `data/` paths resolve (internet is needed to render the map).
+2. Run the notebook from the repository root so the `data/` paths resolve.
 
    ```bash
    jupyter notebook DATA237_Project.ipynb
    ```
 
-3. Run the dashboard. It must be served, because double-clicking `index.html` will not load the data. Then open <http://localhost:8000> (D3 loads from the internet) and press Ctrl+C to stop.
+3. Run the dashboard, then open <http://localhost:8000> and press Ctrl+C to stop.
 
    ```bash
    cd covid_recovery
    python3 -m http.server 8000
    ```
 
-4. Optionally rebuild the dashboard data (`paths.csv` is already included). Run this from the repository root.
+4. Optionally, rebuild the dashboard data (`paths.csv` is already included) by running this from the repository root.
 
    ```bash
    python3 covid_recovery/make_paths.py
