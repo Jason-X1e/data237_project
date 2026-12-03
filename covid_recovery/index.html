@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="utf-8">
+    <title>COVID-19 crash and comeback by sector</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        h2, p.note { text-align: center; }
+        h2 { margin-bottom: 4px; }
+        p.note { color: #555; margin: 2px 0 10px; font-size: 13px; }
+        .controls { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 10px; }
+        .controls button { font-size: 14px; padding: 6px 16px; cursor: pointer; }
+        .controls input[type=range] { width: 420px; }
+        #datelabel { font-size: 18px; font-weight: bold; min-width: 140px; }
+        #summary { text-align: center; font-size: 14px; min-height: 20px; margin-bottom: 8px; }
+        .container { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        svg { font: 11px sans-serif; border: 1px solid maroon; }
+        .axis { shape-rendering: crispEdges; }
+        .title { font: bold 13px sans-serif; fill: black; }
+        .sub { fill: #555; }
+    </style>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <h2>COVID-19: crash and comeback by sector</h2>
+    <p class="note">Every sector's equal-weighted value, relative to the market peak on Feb 19, 2020. Press play, drag the slider, or click the timeline on the right.</p>
+    <div class="controls">
+        <button id="play">Play</button>
+        <input type="range" id="slider" min="0" max="0" value="0">
+        <span id="datelabel"></span>
+    </div>
+    <div id="summary"></div>
+    <div class="container">
+        <div id="race-container"></div>
+        <div id="under-container"></div>
+    </div>
+    <script src="recovery.js"></script>
+</body>
