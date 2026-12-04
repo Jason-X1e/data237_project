@@ -2,7 +2,7 @@
 
 ## Project summary
 
-How did S&P 500 sector returns and rankings differ before, during, and after COVID-19, and how quickly did each sector recover from the 2020 crash? Using daily prices for current S&P 500 constituents, we build equal-weighted sector baskets, compare annualized returns and ranks across four windows (pre-COVID, COVID, post-COVID, and extended post-COVID), and measure each sector's crash depth and time to recover. We present the results in an Altair notebook, [`DATA237_Project.ipynb`](DATA237_Project.ipynb), and an interactive D3 dashboard, [`covid_recovery/`](covid_recovery/). Note that these are descriptive comparisons and do not show that COVID caused the differences.
+How did S&P 500 sector returns and rankings differ before, during, and after COVID-19, and how quickly did each sector recover from the 2020 crash? Using daily prices for current S&P 500 constituents, we build equal-weighted sector baskets, compare annualized returns and ranks across four windows (pre-COVID, COVID, post-COVID, and extended post-COVID), and measure each sector's crash depth and time to recover. We present the results in an ipython notebook, [`DATA237_Project.ipynb`](DATA237_Project.ipynb), and an interactive D3 dashboard, [`covid_recovery/`](covid_recovery/). Note that these are descriptive comparisons and do not show that COVID caused the differences.
 
 ## Data sources
 
@@ -81,7 +81,7 @@ Requires Python 3 (the notebook was run with 3.12). To reproduce everything:
 
 **Jason Xie**
 
-- Wrote the findings: interpreted the sector rank table, bump chart, rank-change bars, and before/after scatterplot, and wrote the matching notebook text and slides.
+- Came up with ideas of the findings and wrote the findings: interpreted the sector rank table, bump chart, rank-change bars, and before/after scatterplot, and wrote the matching notebook text and slides. Created performance dataframe and developed data analysis (summary table) showing sectors' rank changes from different time periods.
 
 **John Zhao**
 
