@@ -30,7 +30,7 @@ data237_project/
 │   ├── recovery.js         # D3 code: recovery race, time-underwater chart, shared date
 │   ├── paths.csv           # Dashboard data: sector value relative to Feb 19, 2020
 │   └── make_paths.py       # Rebuilds paths.csv from data/
-├── figures/                   # Figures used in final presentation
+├── figures/                # Figures used in final presentation
 │   ├── figure0.png
 │   ├── figure1.png
 │   ├── figure2.png
