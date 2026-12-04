@@ -1,4 +1,5 @@
-"""Rebuild paths.csv, the data behind the Crash & Comeback dashboard.
+"""
+Script that rebuilds paths.csv, the data behind the dashboard.
 
 For each GICS-style sector (from sp500_companies.csv) this computes the equal-weighted
 daily return of its member stocks (the same method as the analysis notebook), then
@@ -6,8 +7,9 @@ compounds those returns from the S&P 500 peak on 2020-02-19 (value = 1.0) throug
 
 Usage (from the repository root or from this folder):
     python covid_recovery/make_paths.py
-Requires: pandas.
+Requires: pandas
 """
+
 from pathlib import Path
 import pandas as pd
 
@@ -27,7 +29,6 @@ companies = (pd.read_csv(DATA / "sp500_companies.csv", usecols=["Symbol", "Secto
              .rename(columns={"Symbol": "symbol", "Sector": "sector"}))
 stocks = stocks.merge(companies, on="symbol").dropna(subset=["ret"])
 
-# equal-weighted daily sector return, then cumulative value relative to the peak close
 daily = stocks.groupby(["date", "sector"])["ret"].mean().unstack()
 daily = daily[(daily.index > PEAK) & (daily.index <= END)]
 paths = (1 + daily).cumprod()

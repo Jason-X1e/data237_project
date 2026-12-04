@@ -1,9 +1,9 @@
-// "Crash & Comeback": how far was each sector from its pre-COVID peak, and how long did it stay underwater?
+// Dashboard
 //  - Left: bar race of each sector's value relative to its Feb 19, 2020 level (re-sorted every day)
 //  - Right: "time underwater" bars from the crash to the day each sector got back to even
 // Both views share one date; the timeline is also a scrubber.
 const endDate = new Date("2021-12-31");
-// dates in the CSV are UTC midnight, so format in UTC (local time shifts them back a day)
+// dates in the CSV are UTC midnight, so format in UTC
 const fmtDate = d3.utcFormat("%b %-d, %Y");
 const fmtMonth = d3.utcFormat("%b %Y");
 const pct = d3.format("+.0%");
@@ -21,7 +21,7 @@ d3.csv("paths.csv", d3.autoType).then(function (raw) {
     sectors = raw.columns.filter((c) => c !== "date");
     color = d3.scaleOrdinal(d3.schemeTableau10.concat(["#555555"])).domain(sectors.slice().sort());
 
-    // per-sector crash statistics
+    // Per-sector crash stats
     stats = sectors.map((s) => {
         const vals = rows.map((r) => r[s] - 1);
         const iT = d3.minIndex(vals);
@@ -55,7 +55,7 @@ function stop() {
     d3.select("#play").text("Play");
 }
 
-// ---------- left: bar race ----------
+// Left: Bar Race
 function drawRace() {
     const w = 560, h = 440, m = { top: 50, right: 70, bottom: 45, left: 150 };
     raceSvg.attr("width", w).attr("height", h);
@@ -86,11 +86,10 @@ function drawRace() {
         .attr("y", (s) => raceY(s) + raceY.bandwidth() / 2 + 4);
 }
 
-// ---------- right: time underwater ----------
+// Right: Time Underwater
 function drawUnder() {
     const w = 700, h = 440, m = { top: 70, right: 20, bottom: 45, left: 150 };
     underSvg.attr("width", w).attr("height", h);
-    // domain runs past the data so the end-of-bar labels have room
     underX = d3.scaleUtc().domain([dates[0], new Date("2022-05-01")]).range([m.left, w - m.right]);
     const order = stats.slice().sort((a, b) => d3.ascending(a.days ?? 1e9, b.days ?? 1e9));
     underY = d3.scaleBand().domain(order.map((d) => d.sector)).range([m.top, h - m.bottom]).padding(0.18);
@@ -103,7 +102,6 @@ function drawUnder() {
     underSvg.append("g").attr("class", "axis").attr("transform", `translate(0, ${h - m.bottom})`)
         .call(d3.axisBottom(underX).ticks(d3.utcMonth.every(3)).tickFormat(d3.utcFormat("%b %y")));
 
-    // market bottom marker: dashed line with its label in the header band, clear of the bars
     const bottom = new Date("2020-03-23");
     underSvg.append("line").attr("x1", underX(bottom)).attr("x2", underX(bottom))
         .attr("y1", m.top - 14).attr("y2", h - m.bottom).attr("stroke", "#777").attr("stroke-dasharray", "3 3");
@@ -116,7 +114,6 @@ function drawUnder() {
     underRows.append("rect").attr("x", underX(dates[0])).attr("y", (d) => underY(d.sector))
         .attr("width", (d) => underX(d.recovery ?? endDate) - underX(dates[0]))
         .attr("height", underY.bandwidth()).attr("fill", (d) => depthColor(-d.depth));
-    // sector names in a left column so they never collide with short bars
     underRows.append("text").attr("x", m.left - 8).attr("text-anchor", "end")
         .attr("y", (d) => underY(d.sector) + underY.bandwidth() / 2 + 4).text((d) => d.sector);
     underRows.append("text")
@@ -124,7 +121,6 @@ function drawUnder() {
         .attr("y", (d) => underY(d.sector) + underY.bandwidth() / 2 + 4)
         .text((d) => `${d3.format(".0%")(d.depth)} crash · even ${d.recovery ? fmtMonth(d.recovery) : "not by 2021"}`);
 
-    // "now" line, also the scrubber
     nowLine = underSvg.append("line").attr("y1", m.top - 6).attr("y2", h - m.bottom)
         .attr("stroke", "#000").attr("stroke-width", 2);
     nowLabel = underSvg.append("text").attr("y", h - 8).attr("text-anchor", "middle").style("font-weight", "bold");
@@ -137,7 +133,7 @@ function drawUnder() {
         }));
 }
 
-// ---------- shared date ----------
+// Shared Date
 function setIndex(i, dur = 0) {
     idx = i;
     const r = rows[i];
