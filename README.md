@@ -31,10 +31,10 @@ data237_project/
 │   ├── paths.csv           # Dashboard data: sector value relative to Feb 19, 2020
 │   └── make_paths.py       # Rebuilds paths.csv from data/
 ├── figures/                # Figures used in final presentation
-│   ├── figure0.png
-│   ├── figure1.png
-│   ├── figure2.png
-│   └── figure3.png
+│   ├── chart0.png
+│   ├── chart1.png
+│   ├── chart2.png
+│   └── chart3.png
 └── README.md
 ```
 
