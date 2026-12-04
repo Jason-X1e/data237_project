@@ -85,4 +85,4 @@ Requires Python 3 (the notebook was run with 3.12). To reproduce everything:
 
 **John Zhao**
 
-- Developed the approach: cleaned and merged the four datasets, built equal-weighted sector baskets from per-stock daily returns, defined the four periods and the annualized-return and rank measures, and wrote the matching notebook text and slides.
+- Developed the approach: cleaned and merged the four datasets, made preliminary visualizations, made most of the markdown cells and plot annotations, made small accessibility/visability plot changes, and wrote the matching notebook text and slides.
