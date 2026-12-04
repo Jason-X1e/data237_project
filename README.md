@@ -72,7 +72,7 @@ Requires Python 3 (the notebook was run with 3.12). To reproduce everything:
 
 **Jules Ruiz**
 
-- Built the interactive crash-and-recovery dashboard (`covid_recovery/`, including `make_paths.py`) and the motivation graphics, and wrote the motivation portion of the notebook and presentation.
+- Built the interactive crash-and-recovery dashboard (`covid_recovery/`, including `make_paths.py`) and added the Background chart to the notebook (section 3d), alongside wroting the motivation portion of the notebook and presentation.
 
 **Jason Xie**
 
